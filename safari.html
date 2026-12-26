@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Открыть игру в Safari</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#6b3fa0;color:#fff;font:20px/1.4 -apple-system,sans-serif;text-align:center}
+h1{font-size:32px;margin:0}a,button{display:block;width:100%;max-width:420px;box-sizing:border-box;padding:18px;border:0;border-radius:18px;font:600 22px -apple-system,sans-serif;text-decoration:none;cursor:pointer}
+#s{background:#ffd84a;color:#2b1546}#k{background:#fff;color:#2b1546}p{margin:0;max-width:440px}</style></head><body>
+<h1>Найди лишнее</h1><a id="s" href="#">Открыть в Safari</a>
+<p id="t">Если ничего не открылось, нажмите кнопку ниже, откройте Safari и вставьте адрес в верхнюю строку.</p>
+<button id="k">Скопировать адрес</button>
+<script>
+var G=location.href.replace(/safari\.html.*$/,''),u=navigator.userAgent;
+var chuzhoj=/CriOS|FxiOS|EdgiOS|OPT\/|YaBrowser|Chrome|Firefox|Edg|Telegram|Instagram|FBAN|GSA/.test(u);
+var apple=/iPad|iPhone|Macintosh/.test(u);
+var m=u.match(/OS (\d+)_/),planshet=/iPad|iPhone|CriOS|FxiOS/.test(u)||navigator.maxTouchPoints>1;
+var staraya=planshet&&(!m||/Macintosh/.test(u)||+m[1]<17);
+var S=['com-apple-mobilesafari-tab:'+G,'x-safari-'+G];if(!staraya)S.reverse();if(!planshet)S=['x-safari-'+G];
+var a=document.getElementById('s'),n=0;a.href=S[0];
+a.addEventListener('click',function(){n++;setTimeout(function(){if(!document.hidden)a.href=S[n%S.length]},1200)});
+document.getElementById('k').addEventListener('click',function(){var b=this;function ok(){b.textContent='Адрес скопирован'}
+function ruk(){var i=document.createElement('input');i.value=G;document.body.appendChild(i);i.select();i.setSelectionRange(0,999);if(document.execCommand('copy'))ok();else b.textContent=G;i.remove()}
+if(navigator.clipboard)navigator.clipboard.writeText(G).then(ok,ruk);else ruk()});
+if(apple&&!chuzhoj&&/Safari/.test(u))location.replace(G);
+</script></body></html>
