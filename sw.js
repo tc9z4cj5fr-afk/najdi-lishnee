@@ -3,7 +3,7 @@ const K = 'igra-1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin || e.request.url.includes('versiya.json')) return;
   const golos = e.request.url.endsWith('.mp3');
   if (golos) { e.respondWith((async () => {
     const c = await caches.open(K); let r = await c.match(e.request.url);
